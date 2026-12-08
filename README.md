@@ -40,3 +40,36 @@ Add this line (example):
 ```
 
 ✅ This proof must be visible in your browser screenshot submission.
+
+
+---
+
+## Dynamic Footer Deployment Date
+
+The portfolio footer displays the current date automatically using JavaScript.
+
+### Implementation
+
+- Added a `<span>` element with the ID `deployment-date` in the footer.
+- Used JavaScript's `new Date()` to get the current date.
+- Used `toLocaleDateString()` to format the date as DD MMM YYYY.
+- The date updates automatically whenever the webpage loads.
+
+### JavaScript Code
+
+```javascript
+const deploymentDate = new Date();
+
+document.getElementById("deployment-date").textContent =
+  deploymentDate.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  });
+```
+
+### Expected Output
+
+Pravin Mishra Portfolio v1.0 — Deployed on 08 Dec 2026
+
+The dynamic date eliminates the need to manually edit the displayed date in the footer.
